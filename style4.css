@@ -1,0 +1,188 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body{
+    background:#0b0f2f;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x: hidden;
+}
+
+/* Yulduzlar harakati */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation:starsMove 100s linear infinite;
+    z-index:-1;
+    opacity: 0.6;
+}
+
+@keyframes starsMove{
+    from{background-position:0 0;}
+    to{background-position:10000px 5000px;}
+}
+
+/* 2. Header va Navigatsiya */
+header{
+    background: rgba(20, 26, 79, 0.9);
+    padding: 30px;
+    text-align: center;
+    border-bottom: 1px solid rgba(166, 77, 255, 0.3);
+    animation: fadeInDown 1s ease-out;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header h1 {
+    animation: glowTitle 3s infinite ease-in-out;
+}
+
+@keyframes glowTitle {
+    0%, 100% { text-shadow: 0 0 10px #fff; }
+    50% { text-shadow: 0 0 20px #a64dff, 0 0 30px #ff00cc; }
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    margin: 0 5px;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    display: inline-block;
+}
+
+nav a:hover {
+    color: #0b0f2f;
+    background-color: #fff;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(166, 77, 255, 0.5);
+}
+
+/* 3. Forma bo'limi */
+.section{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.form-box{
+    background: rgba(20, 25, 80, 0.9);
+    padding: 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    border: 1px solid rgba(166, 77, 255, 0.2);
+    
+    /* Forma paydo bo'lish animatsiyasi */
+    animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.form-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color: #ff00cc;
+}
+
+/* 4. Inputlar va Elementlar */
+.form-group{
+    margin-bottom:20px;
+    opacity: 0;
+    animation: slideIn 0.5s ease-out forwards;
+}
+
+/* Har bir input ketma-ket chiqishi uchun */
+.form-group:nth-child(1) { animation-delay: 0.3s; }
+.form-group:nth-child(2) { animation-delay: 0.5s; }
+.form-group:nth-child(3) { animation-delay: 0.7s; }
+.form-group:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:14px;
+    color: #cbd5e0;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border: 1px solid rgba(166, 77, 255, 0.1);
+    outline:none;
+    background:#1c216b;
+    color:white;
+    font-size:14px;
+    transition: 0.4s;
+}
+
+input:focus{
+    box-shadow: 0 0 15px rgba(166, 77, 255, 0.5);
+    background:#252b8a;
+    border-color: #a64dff;
+}
+
+/* 5. Tugma animatsiyasi */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background: linear-gradient(45deg, #ff00cc, #6600ff);
+    color:white;
+    font-size:16px;
+    font-weight: bold;
+    cursor:pointer;
+    transition: 0.4s;
+    box-shadow: 0 4px 15px rgba(102, 0, 255, 0.3);
+}
+
+button:hover{
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(255, 0, 204, 0.6);
+    letter-spacing: 1px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* 6. Footer */
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: auto;
+    background: rgba(11, 15, 47, 0.9);
+}
+
+/* 7. Mobil moslashuv */
+@media(max-width:600px){
+    .form-box{ padding: 30px 20px; width: 90%; }
+    header h1 { font-size: 22px; }
+}
